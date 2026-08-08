@@ -1,26 +1,96 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --raw-ink: #0a0a0b;
+  --raw-graphite: #16161a;
+  --raw-charcoal: #202024;
+  --raw-steel: #3a3a41;
+  --raw-mist: #f3f1ed;
+  --raw-paper: #fafaf8;
+  --raw-stone-400: #8a8a8f;
+  --raw-stone-300: #b9b8b4;
+
+  --raw-accent: #c9a35c;
+  --raw-accent-light: #ddbd80;
+  --raw-accent-dim: #8f7440;
+  --raw-accent-soft: #f1e6d1;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-ink: var(--raw-ink);
+  --color-graphite: var(--raw-graphite);
+  --color-charcoal: var(--raw-charcoal);
+  --color-steel: var(--raw-steel);
+  --color-mist: var(--raw-mist);
+  --color-paper: var(--raw-paper);
+  --color-stone-400: var(--raw-stone-400);
+  --color-stone-300: var(--raw-stone-300);
+
+  --color-accent: var(--raw-accent);
+  --color-accent-light: var(--raw-accent-light);
+  --color-accent-dim: var(--raw-accent-dim);
+  --color-accent-soft: var(--raw-accent-soft);
+
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-bricolage);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
   }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--raw-mist);
+  color: var(--raw-ink);
+  font-family: var(--font-inter), sans-serif;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--raw-accent);
+  color: var(--raw-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--raw-accent);
+  outline-offset: 2px;
+}
+
+/* Textura sutil de grão, usada em seções escuras para tirar a chapada de preto */
+.grain-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.35;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+@supports not (text-wrap: balance) {
+  .text-balance {
+    max-width: 32ch;
+  }
 }
